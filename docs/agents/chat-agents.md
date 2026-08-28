@@ -1424,6 +1424,23 @@ const result = streamText({
 });
 ```
 
+### OrcaRouter
+
+[OrcaRouter](https://www.orcarouter.ai) is an OpenAI-compatible AI gateway that exposes a provider/model namespace across many models — combining adaptive routing, automatic failover, observability, and guardrails behind a single endpoint. Since it is OpenAI-compatible, you can point the AI SDK's OpenAI provider at it with a `baseURL`:
+
+```typescript
+import { createOpenAI } from "@ai-sdk/openai";
+
+const orcarouter = createOpenAI({
+  apiKey: this.env.ORCAROUTER_API_KEY,
+  baseURL: "https://api.orcarouter.ai/v1"
+});
+const result = streamText({
+  model: orcarouter.chat("openai/gpt-4o-mini"),
+  messages: await convertToModelMessages(this.messages)
+});
+```
+
 ## Advanced Patterns
 
 Since `onChatMessage` gives you full control over the `streamText` call, you can use any AI SDK feature directly. The patterns below all work out of the box — no special `AIChatAgent` configuration is needed.
